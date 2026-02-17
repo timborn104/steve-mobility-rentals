@@ -654,10 +654,42 @@
         @media (max-width: 768px) {
             .nav-links {
                 display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--bg);
+                flex-direction: column;
+                padding: 20px;
+                gap: 0;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                padding: 12px 0;
+                border-bottom: 1px solid #e5e7eb;
+            }
+            
+            .nav-links li:last-child {
+                border-bottom: none;
+                padding-top: 20px;
+            }
+            
+            .nav-links .nav-cta {
+                text-align: center;
+                display: block;
             }
             
             .mobile-menu {
                 display: block;
+            }
+            
+            .mobile-menu.active {
+                color: var(--primary-dark);
             }
             
             .hero {
@@ -1034,5 +1066,38 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            mobileMenu.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+            mobileMenu.setAttribute('aria-expanded', navLinks.classList.contains('active'));
+        });
+        
+        // Close menu when clicking a link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                mobileMenu.textContent = '☰';
+                mobileMenu.setAttribute('aria-expanded', 'false');
+            });
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!mobileMenu.contains(e.target) && !navLinks.contains(e.target)) {
+                navLinks.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                mobileMenu.textContent = '☰';
+                mobileMenu.setAttribute('aria-expanded', 'false');
+            }
+        });
+    </script>
 </body>
 </html>
